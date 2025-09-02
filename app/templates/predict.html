@@ -1,0 +1,55 @@
+{% extends 'navbar.html' %}
+
+{% block title %} Anemia Prediction {% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" 
+     style="min-height: 100vh; background-color: #f5f5f5;">
+  <div class="p-5 rounded" 
+       style="background-color: #ffffff; border: 2px solid #800000; max-width: 650px; width: 100%;">
+
+    <!-- Title -->
+    <h1 class="mb-4 text-center font-weight-bold"
+        style="font-size: 38px; color: #800000; text-transform: uppercase; letter-spacing: 2px;">
+      Anemia Prediction
+    </h1>
+
+    <!-- Input Form -->
+    <form method="POST">
+      {{ form.hidden_tag() }}
+
+      <div class="mb-4">
+        {{ form.Gender.label(class="form-label", style="font-weight:bold; color:#333; font-size:18px;") }}
+        {{ form.Gender(class="form-control", style="border:1px solid #ccc; padding:12px; font-size:16px; height:52px;") }}
+    </div>
+
+      <div class="mb-4">
+        {{ form.Hemoglobin.label(class="form-label", style="font-weight:bold; color:#333; font-size:18px;") }}
+        {{ form.Hemoglobin(class="form-control", placeholder="Enter hemoglobin level", style="border:1px solid #ccc; padding:12px; font-size:16px; height:52px;") }}
+      </div>
+
+      <div class="mb-4">
+        {{ form.MCH.label(class="form-label", style="font-weight:bold; color:#333; font-size:18px;") }}
+        {{ form.MCH(class="form-control", placeholder="Enter MCH value", style="border:1px solid #ccc; padding:12px; font-size:16px; height:52px;") }}
+      </div>
+
+      <div class="mb-4">
+        {{ form.MCHC.label(class="form-label", style="font-weight:bold; color:#333; font-size:18px;") }}
+        {{ form.MCHC(class="form-control", placeholder="Enter MCHC value", style="border:1px solid #ccc; padding:12px; font-size:16px; height:52px;") }}
+      </div>
+
+      <div class="mb-4">
+        {{ form.MCV.label(class="form-label", style="font-weight:bold; color:#333; font-size:18px;") }}
+        {{ form.MCV(class="form-control", placeholder="Enter MCV value", style="border:1px solid #ccc; padding:12px; font-size:16px; height:52px;") }}
+      </div>
+
+      <!-- Submit button -->
+      <button type="submit" class="btn btn-block text-white" 
+        style="background-color:#800000; font-size:20px; font-weight:bold; padding:12px; border-radius:8px;">
+        Predict
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

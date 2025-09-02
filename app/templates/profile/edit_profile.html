@@ -1,0 +1,84 @@
+{% extends 'navbar.html' %}
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: #f2f2f2;">
+  <div class="p-5 rounded shadow-lg" style="background-color: #ffffff; max-width: 500px; width: 100%; border-top: 5px solid #800000;">
+    
+    <h1 class="mb-4 text-center font-weight-bold" style="font-size: 36px; color: #800000; text-transform: uppercase; letter-spacing: 1.5px;">
+      {{ title }}
+    </h1>
+
+    {% if current_user.profile_pic %}
+    <div class="text-center mb-4">
+      <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ current_user.profile_pic) }}" 
+           alt="Profile Picture" class="img-fluid rounded-circle border" 
+           style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #800000;">
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('profile.edit_profile') }}">
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.first_name.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.first_name(class="form-control", placeholder="First Name", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.last_name.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.last_name(class="form-control", placeholder="Last Name", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.dob.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.dob(class="form-control", placeholder="YYYY-MM-DD", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.sex.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.sex(class="form-select", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.phone_number.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.phone_number(class="form-control", placeholder="Phone Number", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.profile_pic.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.profile_pic(class="form-control", style="border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <div class="mb-4">
+        {{ form.address.label(class="form-label", style="font-weight:bold; color:#333;") }}
+        {{ form.address(class="form-control", placeholder="Address", style="height:100px; border:1px solid #800000; padding:10px;") }}
+      </div>
+
+      <a href="{{ url_for('post.new') }}" class="btn w-100 text-white" 
+      style="background-color:#800000; font-size:18px; font-weight:bold; padding:12px; border-radius:8px; text-align:center; display:inline-block;">
+        Save Changes
+        </a>
+    </form>
+
+    <div class="text-center mt-4">
+      <p style="font-size:16px; color:#555;">
+        Already completed your profile? 
+        <a href="{{ url_for('post.new') }}" style="font-weight:bold; color:#800000; text-decoration:none;">
+          Try the new feature
+        </a>
+      </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} mt-3" style="font-size:16px;">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+  </div>
+</div>
+{% endblock %}

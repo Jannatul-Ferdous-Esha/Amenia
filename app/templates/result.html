@@ -1,0 +1,34 @@
+{% extends 'navbar.html' %}
+
+{% block title %} Prediction Result {% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" 
+     style="min-height: 100vh; background-color: #f5f5f5;">
+  <div class="p-5 rounded text-center" 
+       style="background-color: #ffffff; border: 2px solid #800000; max-width: 650px; width: 100%;">
+
+    <!-- Title -->
+    <h1 class="mb-4 font-weight-bold"
+        style="font-size: 38px; color: #800000; text-transform: uppercase; letter-spacing: 2px;">
+      Prediction Result
+    </h1>
+
+    <!-- Prediction Output -->
+    <div class="p-4 rounded shadow-sm" 
+         style="background-color: #fff3f6; border-left: 6px solid #800000;">
+      <h3 class="mb-2" style="color: #800000; font-size: 24px; font-weight:bold;">Result:</h3>
+      <p class="mt-2" style="font-size: 22px; font-weight: bold; color: #333;">{{ prediction }}</p>
+    </div>
+
+    <!-- Button for another prediction -->
+    <div class="mt-4">
+      <a href="{{ url_for('train.predict') }}" class="btn text-white"
+         style="background-color:#800000; font-size:20px; font-weight:bold; padding:12px 24px; border-radius:8px; text-decoration:none;">
+        Make Another Prediction
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

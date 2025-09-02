@@ -1,0 +1,48 @@
+{% extends 'base.html' %}  <!-- Keep as base -->
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+  <div class="p-4 rounded shadow-lg" style="background-color: #f6dbe1; max-width: 680px; width: 100%;">
+    <h1 class="mb-4 text-center font-weight-bold" style="font-size: 40px; color: #f34d83;">Sign Up</h1>
+
+    <form method="POST" action="{{ url_for('auth.sign_up') }}">
+      {{ form.hidden_tag() }}
+
+      <!-- Form fields -->
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.confirm_password.label(class="form-label") }}
+        {{ form.confirm_password(class="form-control") }}
+      </div>
+
+      <button type="submit" class="btn btn-block text-white" 
+              style="background-color: #f34d83; font-size: 25px; padding: 6px 0;">
+        Signup
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <p style="font-size: 20px;">
+        Have an account? 
+        <a href="{{ url_for('auth.login') }}" style="font-weight: bold; color: #f34d83;">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'portfolio/navbar.html' %}  <!-- Keep this as base -->
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+  <div class="p-4 rounded shadow-lg" style="background-color: #f6dbe1; max-width: 800px; width: 100%;">
+    <h1 class="mb-4 text-center font-weight-bold" style="font-size: 40px; color: #f34d83;">{{ title }}</h1>
+
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('profile.edit_profile') }}">
+      {{ form.hidden_tag() }}
+
+      <!-- Profile Picture Preview -->
+      {% if current_user.profile_pic %}
+      <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='uploads/profile_pics/' ~ current_user.profile_pic) }}" 
+             alt="Profile Picture" class="img-fluid rounded-circle" style="width: 200px; height: 200px; object-fit: cover;">
+      </div>
+      {% endif %}
+
+      <!-- Fields in two columns -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          {{ form.first_name.label(class="form-label") }}
+          {{ form.first_name(class="form-control") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.last_name.label(class="form-label") }}
+          {{ form.last_name(class="form-control") }}
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          {{ form.dob.label(class="form-label") }}
+          {{ form.dob(class="form-control") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.sex.label(class="form-label") }}
+          {{ form.sex(class="form-select") }}
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          {{ form.phone_number.label(class="form-label") }}
+          {{ form.phone_number(class="form-control") }}
+        </div>
+        <div class="col-md-6">
+          {{ form.profile_pic.label(class="form-label") }}
+          {{ form.profile_pic(class="form-control") }}
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-12">
+          {{ form.address.label(class="form-label") }}
+          {{ form.address(class="form-control", style="height:100px") }}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-block text-white" 
+              style="background-color: #f34d83; font-size: 25px; padding: 6px 0;">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="text-center mt-4">
+  <p style="font-size: 20px;">
+    Already completed your profile? 
+    <a href="{{ url_for('post.new') }}" style="font-weight: bold; color: #f34d83;">Try the new feature</a>
+  </p>
+</div>
+
+{% endblock %}
