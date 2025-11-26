@@ -21,6 +21,58 @@
       <p class="mt-2" style="font-size: 22px; font-weight: bold; color: #333;">{{ prediction }}</p>
     </div>
 
+    <!-- If Anemia Positive -->
+    {% if prediction == "Positive for Anemia" %}
+    <div class="mt-4 p-4 text-left rounded" 
+         style="background-color: #f7f2ff; border-left:6px solid #800000; font-size:17px; line-height:1.6; color:#333;">
+      
+      <h4 style="color:#800000; font-weight:bold;">Health Insights</h4>
+      <p>Your results indicate a potential presence of anemia. Based on your input values, 
+    <strong style="color:#800000;">Gender: {{ gender }}</strong> 
+    and 
+    <strong style="color:#800000;">Hemoglobin level: {{ hemoglobin }}</strong> 
+    are notable contributing factors.
+</p>
+
+      <h5 style="color:#800000; font-weight:bold;">Recommended Supplements</h5>
+      <ul style="padding-left:15px;">
+        <li><strong>Iron supplements:</strong> Help improve hemoglobin levels; available as tablets or capsules.</li>
+        <li><strong>Folic acid (Vitamin B9):</strong> Supports red blood cell and DNA formation.</li>
+        <li><strong>Vitamin B12 supplements:</strong> Helps maintain healthy red blood cells and prevents deficiency.</li>
+      </ul>
+
+      <h5 style="color:#800000; font-weight:bold;">Healthy Lifestyle Tips</h5>
+      <ul style="padding-left:15px;">
+        <li>Include <strong>iron-rich foods</strong> like leafy greens, beans, lean meat, and fortified cereals.</li>
+        <li><strong>Stay hydrated</strong> by drinking plenty of water.</li>
+        <li><strong>Exercise regularly</strong> but ensure it is suitable for your health condition.</li>
+        <li><strong>Prevent infections</strong> by practicing good hygiene and staying up-to-date on vaccinations.</li>
+      </ul>
+
+      <p class="mt-3"><strong>Note:</strong> Always consult a healthcare provider before starting medications or supplements.</p>
+    </div>
+
+    <!-- If Anemia Negative -->
+    {% elif prediction == "Negative for Anemia" %}
+    <div class="mt-4 p-4 text-left rounded" 
+         style="background-color: #e8f9f1; border-left:6px solid #28a745; font-size:17px; line-height:1.6; color:#333;">
+      
+      <h4 style="color:#28a745; font-weight:bold;">Good News!</h4>
+      <p>Your results indicate <strong>no signs of anemia</strong>. Your key health parameters, including 
+        <strong>Hemoglobin</strong> and <strong>Gender-based normal ranges</strong>, appear to be within a healthy level.</p>
+
+      <h5 style="color:#28a745; font-weight:bold;">Wellness Recommendations</h5>
+      <ul style="padding-left:15px;">
+        <li>Maintain a <strong>balanced diet</strong> with sufficient vitamins and minerals.</li>
+        <li><strong>Stay physically active</strong> to support overall cardiovascular and metabolic health.</li>
+        <li>Continue <strong>drinking adequate water</strong> to stay hydrated.</li>
+        <li>Schedule <strong>routine health check-ups</strong> to continue tracking your well-being.</li>
+      </ul>
+
+      <p class="mt-3">You are on a healthy track — keep up the good lifestyle choices!</p>
+    </div>
+    {% endif %}
+
     <!-- Button for another prediction -->
     <div class="mt-4">
       <a href="{{ url_for('train.predict') }}" class="btn text-white"
